@@ -1,0 +1,10 @@
+{
+  "name": "gestao-nopi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify function — KPIs gestão Century 21 Nopi",
+  "dependencies": {
+    "node-fetch": "^2.7.0",
+    "xlsx": "^0.18.5"
+  }
+}
