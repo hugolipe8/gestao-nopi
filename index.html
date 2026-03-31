@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão Nopi — KPIs</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #eee; padding: 2rem; }
+    h1   { color: #4af; margin-bottom: 1rem; }
+    pre  { background: #1e1e1e; padding: 1.5rem; border-radius: 8px;
+           overflow: auto; font-size: 0.9rem; line-height: 1.5; }
+    .err { color: #f66; }
+    button { background: #4af; color: #111; border: none; padding: .5rem 1.2rem;
+             border-radius: 6px; cursor: pointer; font-size: 1rem; margin-bottom: 1rem; }
+    button:hover { background: #6cf; }
+  </style>
+</head>
+<body>
+  <h1>Gestão Nopi — KPIs</h1>
+  <button onclick="load()">Atualizar</button>
+  <pre id="out">A carregar…</pre>
+
+  <script>
+    async function load() {
+      const el = document.getElementById("out");
+      el.textContent = "A carregar…";
+      try {
+        const r = await fetch("/.netlify/functions/gestao");
+        const data = await r.json();
+        el.textContent = JSON.stringify(data, null, 2);
+        el.className = "";
+      } catch (e) {
+        el.textContent = "Erro: " + e.message;
+        el.className = "err";
+      }
+    }
+    load();
+  </script>
+</body>
+</html>
