@@ -1,10 +1,8 @@
 const fetch = require("node-fetch");
 const XLSX  = require("xlsx");
-
 const EXCEL_URL =
-  "https://www.dropbox.com/scl/fi/y4i9m6v4q8snd2m3qljoh/Motherboard-2026.xlsx" +
-  "?rlkey=4px2hpxbg8p6fot2l65bkdamg&st=4h2vu72e&dl=1";
-
+  "https://www.dropbox.com/scl/fi/q1e1l6enrinhm8ileg903/Motherboard-2026.xlsx" +
+  "?rlkey=lke29p1fipcrj8l4dl3hqb8gi&st=hrc3v22k&dl=1";
 const HEADERS = {
   "Access-Control-Allow-Origin":  "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -12,7 +10,6 @@ const HEADERS = {
   "Cache-Control": "no-store",
   "Content-Type":  "application/json",
 };
-
 function val(sheet, row, col) {
   const addr = XLSX.utils.encode_cell({ r: row - 1, c: col });
   const cell = sheet[addr];
@@ -20,7 +17,6 @@ function val(sheet, row, col) {
   const n = Number(cell.v);
   return isNaN(n) ? 0 : n;
 }
-
 exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers: HEADERS, body: "" };
@@ -32,11 +28,9 @@ exports.handler = async (event) => {
     const wb = XLSX.read(buffer, { type: "buffer" });
     const sh = wb.Sheets["RE"];
     if (!sh) throw new Error('Folha "RE" não encontrada no Excel');
-
     const mes = new Date().getMonth() + 1;
     const FAT = 2, ANG = 4, CON = 6;
     const mFAT = 1, mANG = 3, mCON = 5;
-
     const result = {
       mes,
       global: {
@@ -90,7 +84,6 @@ exports.handler = async (event) => {
         meta_ano_con: Math.round(Math.abs(val(sh, 53, mCON))),
       },
     };
-
     return {
       statusCode: 200,
       headers: HEADERS,
